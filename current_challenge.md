@@ -1,51 +1,75 @@
-# Sfida del Giorno
+# Sfida del Giorno: La Scalata della Torre (Alla scoperta del ciclo `for`)
 
-### La Scalata della Torre di Kevin: Scopriamo il Ciclo `for`!
+Nello scorso esercizio hai domato il ciclo `while` alla perfezione! Spesso, però, quando sappiamo a priori quante volte dobbiamo ripetere un'azione (ad esempio "ripeti per $N$ volte"), i programmatori C preferiscono uno strumento più compatto ed elegante: il **ciclo `for`**.
 
-Nell'ultima sfida hai dominato il ciclo `while` per gestire i colpi di spada di Kevin. Come hai visto, per usare un contatore nel `while` abbiamo dovuto fare tre cose in punti diversi del programma:
-1. **Inizializzare** la variabile prima del ciclo (`int colpo = 1;`).
-2. Scrivere la **condizione** tra le parentesi tonde (`colpo <= i`).
-3. Ricordarci di fare l'**incremento** dentro le parentesi graffe (`colpo++;`).
-
-In C esiste uno strumento più compatto ed elegante, pensato appositamente per le situazioni in cui sappiamo già quante volte vogliamo ripetere un'azione: il **ciclo `for`**.
-
-La sua sintassi raccoglie tutto in un'unica riga:
+Nel ciclo `while` dovevi scrivere l'inizializzazione fuori, la condizione tra le parentesi e l'incremento dentro il blocco:
 ```c
-for (int i = 1; i <= n; i++) {
-    // Istruzioni ripetute a ogni giro
+int i = 1;         // 1. Inizializzazione
+while (i <= 5) {   // 2. Condizione
+    // istruzioni...
+    i++;           // 3. Incremento
 }
 ```
 
-Ora Kevin è pronto a mettersi alla prova nella **Torre dell'Addestramento**: una torre a più piani piena di fantocci da allenamento. A ogni piano completato, Kevin guadagna punti esperienza (EXP) che si accumulano nel tempo!
+Il ciclo `for` condensa tutte e tre queste fasi in un'unica riga pulita e leggibile:
+```c
+for (int i = 1; i <= 5; i++) {
+    // istruzioni eseguite per i = 1, 2, 3, 4, 5
+}
+```
+
+---
+
+### Lo Scenario
+Kevin il Guerriero si trova davanti alla temibile **Torre dei Goblin**. La torre è composta da più piani: a ogni piano superato, Kevin trova un baule contenente **15 monete d'oro**.
+
+Vogliamo creare un programma che calcoli la scalata e il bottino totale raccolto!
 
 ---
 
 ## Obiettivi
 
-Scrivi un programma in C che:
+1. **Input dell'utente:** Chiedi all'utente quanti piani ha la torre e salva il valore in una variabile `int piani`.
+2. **La variabile accumulatore:** Crea una variabile per tenere il conto del bottino totale (es. `int totale_oro = 0;`). *Attenzione: è fondamentale inizializzarla a 0 prima del ciclo!*
+3. **Il ciclo `for`:** Usa un ciclo `for` con una variabile contatore `i` che parte dal piano 1 e arriva fino al numero di `piani` inserito dall'utente (`i <= piani`):
+   - A ogni piano, aggiungi 15 al bottino totale (`totale_oro = totale_oro + 15;` oppure l'abbreviazione `totale_oro += 15;`).
+   - Stampa una riga che mostri il piano appena completato e le monete raccolte finora a quel piano (vedi esempio di output).
+4. **Resoconto finale:** Fuori dal ciclo, stampa il totale complessivo dell'oro conquistato con una frase celebrativa.
 
-1. Chieda all'utente quanti piani della torre Kevin intende scalare (es. `5`).
-2. Utilizzi una variabile "accumulatore" per tenere traccia dei punti esperienza guadagnati (inizializzata a `0`).
-3. Utilizzi un **ciclo `for`** che parta dal piano `1` e arrivi fino al numero di piani scelto dall'utente:
-   - A ogni piano, Kevin sconfigge un bersaglio e guadagna **50 punti EXP**.
-   - Aggiungi questi 50 punti alla variabile accumulatore dell'esperienza totale.
-   - Stampa a video una riga per ogni piano, indicando il piano attuale e l'EXP accumulata fino a quel momento (es. `Piano 1 completato! EXP totale: 50`).
-4. Al termine del ciclo, stampa un messaggio finale di congratulazioni che riassuma quanti piani ha scalato e il punteggio EXP finale complessivo.
+#### Esempio di output desiderato (se l'utente inserisce 3 piani):
+```text
+Quanti piani della torre vuoi scalare? 3
 
-### Template di partenza:
+=== INIZIA LA SCALATA ===
+Piano 1 completato! Oro raccolto finora: 15 monete.
+Piano 2 completato! Oro raccolto finora: 30 monete.
+Piano 3 completato! Oro raccolto finora: 45 monete.
+
+Kevin ha ripulito l'intera torre e torna a casa con 45 monete d'oro!
+```
+
+---
+
+## Codice di partenza (Template)
+
+Ecco la base pronta su cui puoi lavorare:
+
 ```c
 #include <stdio.h>
 
 int main() {
-    int piani_totali;
-    int exp_totale = 0; // Il nostro accumulatore: parte da 0!
+    int piani;
+    int totale_oro = 0; // Il nostro accumulatore
 
-    // 1. Chiedi all'utente il numero di piani da scalare
+    // 1. Chiedi all'utente il numero di piani
     
-    // 2. Imposta il ciclo for da 1 a piani_totali
+
+    // 2. Ciclo for per scalare i piani
     
-    // 3. Stampa il messaggio di fine allenamento con il totale
+
+    // 3. Stampa finale del bottino
     
+
     return 0;
 }
 ```
@@ -53,11 +77,4 @@ int main() {
 ---
 
 ## La mia soluzione e i miei dubbi
-```c
-// Incolla qui il tuo codice
-
-
-```
-
-*Scrivi qui eventuali dubbi o domande:*
-- 
+[Incolla qui il tuo codice e scrivi pure qualsiasi domanda o curiosità ti sia venuta durante la scrittura!]
